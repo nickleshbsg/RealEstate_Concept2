@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estate — Modern Minimalist Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1B3A6B;
+  --navy-light: #234d8f;
+  --navy-pale: rgba(27,58,107,0.07);
+  --navy-border: rgba(27,58,107,0.2);
+  --white: #ffffff;
+  --off: #F7F9FC;
+  --surface: #EEF2F8;
+  --text: #111827;
+  --secondary: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --green: #16a34a;
+  --green-pale: rgba(22,163,74,0.08);
+  --green-border: rgba(22,163,74,0.25);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+  --transition: 0.22s ease;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: #fff; line-height: 1.6; font-size: 15px; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+img { display: block; max-width: 100%; }
+.serif { font-family: 'DM Serif Display', serif; }
+
+/* ===== PAGE SWITCHER ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== LAYOUT ===== */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
+.section-sm { padding: 56px 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+
+/* ===== TYPOGRAPHY ===== */
+h1.display { font-family: 'DM Serif Display', serif; font-size: clamp(34px, 4vw, 52px); line-height: 1.12; font-weight: 400; }
+h2.title { font-family: 'DM Serif Display', serif; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; font-weight: 400; }
+.label-text { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+.navy { color: var(--navy); }
+.lead { font-size: 16px; color: var(--secondary); line-height: 1.75; }
+
+/* ===== BUTTONS ===== */
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 11px 22px; border-radius: var(--radius); font-size: 14px; font-weight: 500; border: none; transition: all var(--transition); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-light); box-shadow: 0 6px 20px rgba(27,58,107,0.25); transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1.5px solid var(--navy); color: var(--navy); }
+.btn-outline:hover { background: var(--navy-pale); }
+.btn-ghost { background: var(--off); border: 1px solid var(--border); color: var(--secondary); }
+.btn-ghost:hover { background: var(--surface); }
+.btn-wa { background: var(--green-pale); border: 1px solid var(--green-border); color: var(--green); }
+.btn-wa:hover { background: rgba(22,163,74,0.14); }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-lg { padding: 14px 28px; font-size: 15px; }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow var(--transition);
+}
+.site-header.scrolled { box-shadow: var(--shadow); }
+.header-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo-dots { display: flex; gap: 4px; }
+.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--navy); }
+.logo-dot.faded { opacity: 0.3; }
+.logo-name { font-size: 17px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
+.nav { display: flex; gap: 6px; align-items: center; }
+.nav-link { font-size: 14px; color: var(--muted); padding: 6px 12px; border-radius: 8px; transition: all var(--transition); }
+.nav-link:hover { color: var(--text); background: var(--off); }
+.nav-link.active { color: var(--navy); font-weight: 500; background: var(--navy-pale); }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: var(--text); font-size: 18px; }
+
+/* ===== HERO ===== */
+.hero { padding: 72px 0 80px; }
+.hero-inner { display: grid; grid-template-columns: 1fr 480px; gap: 60px; align-items: center; }
+.hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.hero-eyebrow span { font-size: 13px; color: var(--muted); }
+.hero-pill { background: var(--navy-pale); border: 1px solid var(--navy-border); color: var(--navy); font-size: 11px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+.rera-dot { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+.rera-dot::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.hero h1 { margin-bottom: 18px; }
+.hero h1 em { color: var(--navy); font-style: italic; }
+.hero p { font-size: 16px; color: var(--secondary); line-height: 1.75; margin-bottom: 28px; max-width: 480px; }
+
+/* Inline search bar */
+.inline-search {
+  background: var(--off);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+.search-input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.search-input-row i { color: var(--muted); font-size: 17px; }
+.search-input-row input { flex: 1; border: none; background: transparent; font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; }
+.search-input-row input::placeholder { color: var(--muted); }
+.search-filters { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+.search-filter-item { padding: 0 12px; border-right: 1px solid var(--border); }
+.search-filter-item:first-child { padding-left: 0; }
+.search-filter-item:last-child { border-right: none; }
+.search-filter-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 2px; }
+.search-filter-val { font-size: 13px; color: var(--text); font-weight: 500; cursor: pointer; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Hero visual */
+.hero-visual { position: relative; }
+.hero-visual-main {
+  height: 360px;
+  background: linear-gradient(135deg, var(--off) 0%, var(--surface) 100%);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-visual-main i { font-size: 80px; color: var(--navy); opacity: 0.1; }
+.hero-visual-tag { position: absolute; top: 16px; left: 16px; background: var(--navy); color: #fff; font-size: 11px; padding: 5px 12px; border-radius: 20px; }
+.hero-visual-badge { position: absolute; bottom: 16px; left: 16px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; box-shadow: var(--shadow); }
+.hvb-val { font-size: 18px; font-weight: 600; color: var(--navy); }
+.hvb-label { font-size: 11px; color: var(--muted); }
+.hero-stat-float { position: absolute; top: 16px; right: -16px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; box-shadow: var(--shadow); }
+.hsf-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 5px; }
+
+/* ===== STATS BAR ===== */
+.stats-bar { background: var(--navy); padding: 32px 0; }
+.stats-inner { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+.stat-item { text-align: center; padding: 0 20px; border-right: 1px solid rgba(255,255,255,0.1); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 34px; color: #fff; }
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.6px; }
+
+/* ===== SECTION HEADERS ===== */
+.section-header { margin-bottom: 44px; }
+.section-header.center { text-align: center; }
+.section-header .label-text { margin-bottom: 10px; display: block; }
+.section-header h2 { margin-bottom: 12px; }
+.section-header p { color: var(--secondary); max-width: 500px; }
+.section-header.center p { margin: 0 auto; }
+
+/* ===== PROPERTY CARDS ===== */
+.prop-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.prop-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.prop-img {
+  height: 196px;
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.prop-img i { font-size: 54px; color: var(--navy); opacity: 0.15; }
+.prop-tag { position: absolute; top: 12px; left: 12px; font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+.tag-navy { background: var(--navy); color: #fff; }
+.tag-green { background: var(--green); color: #fff; }
+.tag-outline { background: #fff; border: 1px solid var(--border); color: var(--secondary); }
+.rera-badge { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.9); border: 1px solid var(--border); color: var(--green); font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: 500; display: flex; align-items: center; gap: 3px; }
+.prop-body { padding: 18px; }
+.prop-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+.prop-name { font-family: 'DM Serif Display', serif; font-size: 18px; line-height: 1.2; }
+.prop-price { font-size: 17px; font-weight: 600; color: var(--navy); }
+.prop-loc { font-size: 13px; color: var(--muted); margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
+.prop-specs { display: flex; gap: 14px; font-size: 12px; color: var(--muted); padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.prop-spec { display: flex; align-items: center; gap: 4px; }
+.prop-spec i { font-size: 13px; }
+.prop-actions { display: flex; gap: 8px; }
+.prop-actions .btn { flex: 1; justify-content: center; }
+.btn-wa-icon { width: 36px; height: 36px; border-radius: var(--radius); background: var(--green-pale); border: 1px solid var(--green-border); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.btn-wa-icon:hover { background: rgba(22,163,74,0.15); }
+
+/* ===== WHY CHOOSE ===== */
+.why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.why-card { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-xl); background: #fff; transition: all var(--transition); }
+.why-card:hover { border-color: var(--navy-border); box-shadow: var(--shadow); }
+.why-icon-wrap { width: 44px; height: 44px; border-radius: 12px; background: var(--navy-pale); border: 1px solid var(--navy-border); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.why-icon-wrap i { font-size: 20px; color: var(--navy); }
+.why-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+.why-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ===== CATEGORY PILLS ===== */
+.cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.cat-pill { padding: 7px 18px; border-radius: 30px; font-size: 13px; border: 1px solid var(--border); color: var(--muted); background: #fff; transition: all var(--transition); }
+.cat-pill.active, .cat-pill:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ===== INVESTMENT ===== */
+.invest-strip { background: var(--off); border-radius: var(--radius-xl); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.invest-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.invest-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.invest-stat { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--navy); }
+.invest-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.invest-delta { font-size: 12px; color: var(--green); margin-top: 4px; display: flex; align-items: center; gap: 3px; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.testimonial { background: var(--off); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 28px; }
+.stars { display: flex; gap: 2px; color: #FBBF24; margin-bottom: 14px; font-size: 14px; }
+.quote { font-size: 15px; line-height: 1.65; color: var(--text); margin-bottom: 18px; }
+.reviewer { display: flex; align-items: center; gap: 10px; }
+.rev-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+.rev-name { font-size: 14px; font-weight: 500; }
+.rev-meta { font-size: 12px; color: var(--muted); }
+.rev-badge { margin-left: auto; font-size: 10px; background: var(--navy-pale); color: var(--navy); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--navy-border); }
+
+/* ===== BLOG ===== */
+.blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.blog-card { border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; background: #fff; transition: box-shadow var(--transition); }
+.blog-card:hover { box-shadow: var(--shadow); }
+.blog-img { height: 160px; display: flex; align-items: center; justify-content: center; }
+.blog-body { padding: 20px; }
+.blog-cat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: block; }
+.blog-title { font-size: 16px; font-weight: 600; line-height: 1.35; margin-bottom: 10px; }
+.blog-meta { font-size: 12px; color: var(--muted); display: flex; gap: 12px; }
+
+/* ===== LISTING PAGE ===== */
+.listing-wrap { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+.sidebar { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 22px; position: sticky; top: 80px; }
+.sidebar-hd { font-size: 15px; font-weight: 600; margin-bottom: 18px; }
+.filter-group { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.filter-group:last-of-type { border-bottom: none; margin-bottom: 16px; }
+.filter-group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fchip { font-size: 12px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 20px; color: var(--muted); background: #fff; cursor: pointer; transition: all var(--transition); }
+.fchip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.range-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 5px; }
+input[type=range] { width: 100%; accent-color: var(--navy); }
+.listing-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.listing-count-txt { font-size: 14px; color: var(--muted); }
+.listing-count-txt strong { color: var(--text); }
+.view-switch { display: flex; gap: 4px; }
+.vsw { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--muted); background: #fff; font-size: 15px; cursor: pointer; }
+.vsw.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.sort-sel { padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--text); }
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 32px; }
+.pager { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); background: #fff; cursor: pointer; }
+.pager.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ===== PROPERTY DETAIL ===== */
+.detail-wrap { display: grid; grid-template-columns: 1fr 340px; gap: 36px; align-items: start; }
+.gallery-main { height: 360px; background: var(--surface); border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; position: relative; border: 1px solid var(--border); }
+.gallery-main i { font-size: 80px; color: var(--navy); opacity: 0.12; }
+.gallery-thumbs { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; margin-bottom: 28px; }
+.gallery-thumb { height: 62px; background: var(--surface); border-radius: var(--radius); border: 2px solid transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color var(--transition); }
+.gallery-thumb.active { border-color: var(--navy); }
+.gallery-thumb i { font-size: 20px; color: var(--muted); }
+.more-thumb { position: relative; overflow: hidden; }
+.more-thumb::after { content: '+5'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(27,58,107,0.65); color: #fff; font-size: 13px; font-weight: 600; border-radius: 8px; }
+.detail-title { font-family: 'DM Serif Display', serif; font-size: 32px; margin-bottom: 6px; }
+.detail-loc { font-size: 14px; color: var(--muted); margin-bottom: 18px; display: flex; align-items: center; gap: 5px; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.detail-tag { font-size: 12px; background: var(--navy-pale); color: var(--navy); border: 1px solid var(--navy-border); padding: 5px 12px; border-radius: 8px; display: flex; align-items: center; gap: 5px; }
+.detail-section { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.detail-section:last-child { border-bottom: none; margin-bottom: 0; }
+.detail-section-hd { font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+.amenities-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.amenity-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--secondary); }
+.amenity-item i { color: var(--navy); font-size: 15px; }
+.floor-plan-box { height: 180px; background: var(--surface); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+.floor-plan-box i { font-size: 40px; color: var(--muted); }
+/* EMI calc */
+.emi-calc { background: var(--off); border-radius: var(--radius-lg); padding: 24px; }
+.emi-range-row { margin-bottom: 16px; }
+.emi-range-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--secondary); margin-bottom: 7px; }
+.emi-range-label span:last-child { font-weight: 600; color: var(--navy); }
+.emi-result { background: var(--navy); border-radius: var(--radius-lg); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.emi-result-val { font-family: 'DM Serif Display', serif; font-size: 28px; color: #fff; }
+.emi-result-label { font-size: 12px; color: rgba(255,255,255,0.5); }
+/* Sticky enquiry */
+.sticky-enquiry { background: #fff; border: 1.5px solid var(--navy); border-radius: var(--radius-xl); padding: 24px; position: sticky; top: 80px; box-shadow: var(--shadow); }
+.se-price { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--navy); margin-bottom: 3px; }
+.se-emi { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.se-hd { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--navy); }
+.enquiry-field { margin-bottom: 12px; }
+.enquiry-field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px; }
+.enquiry-field input, .enquiry-field select, .enquiry-field textarea {
+  width: 100%; padding: 10px 13px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif;
+  transition: border-color var(--transition);
+}
+.enquiry-field input:focus, .enquiry-field select:focus, .enquiry-field textarea:focus { outline: none; border-color: var(--navy); }
+.se-divider { text-align: center; font-size: 12px; color: var(--muted); margin: 12px 0; position: relative; }
+.se-divider::before, .se-divider::after { content: ''; position: absolute; top: 50%; width: 42%; height: 1px; background: var(--border); }
+.se-divider::before { left: 0; }
+.se-divider::after { right: 0; }
+.download-btns { display: flex; gap: 8px; margin-top: 14px; }
+.dl-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 9px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 12px; color: var(--muted); background: #fff; cursor: pointer; transition: all var(--transition); }
+.dl-btn:hover { border-color: var(--navy); color: var(--navy); }
+.similar-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 16px; }
+.sim-card { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.sim-img { height: 80px; background: var(--surface); display: flex; align-items: center; justify-content: center; }
+.sim-img i { font-size: 28px; color: var(--navy); opacity: 0.2; }
+.sim-body { padding: 10px; }
+.sim-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.sim-price { font-size: 13px; color: var(--navy); }
+
+/* ===== ABOUT ===== */
+.about-hero { background: linear-gradient(135deg, var(--navy) 0%, #0f2347 100%); padding: 80px 0; }
+.about-hero h1 { font-family: 'DM Serif Display', serif; font-size: 48px; color: #fff; font-weight: 400; margin-bottom: 14px; line-height: 1.15; }
+.about-hero h1 em { color: rgba(255,255,255,0.65); font-style: italic; }
+.about-hero p { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 520px; }
+.value-card { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-xl); background: #fff; }
+.value-num { font-family: 'DM Serif Display', serif; font-size: 40px; color: var(--navy); margin-bottom: 6px; }
+.value-label { font-size: 13px; color: var(--muted); }
+.team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+.team-card { text-align: center; padding: 28px 20px; border: 1px solid var(--border); border-radius: var(--radius-xl); background: #fff; }
+.team-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--navy-pale); border: 2px solid var(--navy-border); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 18px; font-weight: 600; color: var(--navy); }
+.team-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.team-role { font-size: 13px; color: var(--muted); }
+
+/* ===== CONTACT ===== */
+.contact-layout { display: grid; grid-template-columns: 400px 1fr; gap: 40px; }
+.contact-card { background: var(--navy); border-radius: var(--radius-xl); padding: 40px; }
+.contact-card h3 { font-family: 'DM Serif Display', serif; font-size: 28px; color: #fff; font-weight: 400; margin-bottom: 24px; }
+.cinfo-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+.cinfo-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cinfo-icon i { font-size: 17px; color: rgba(255,255,255,0.7); }
+.cinfo-label { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+.cinfo-value { font-size: 14px; color: #fff; }
+.map-box { height: 160px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-top: 20px; }
+.map-box i { font-size: 32px; color: rgba(255,255,255,0.2); }
+.contact-form { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 36px; }
+.contact-form h3 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+.contact-form .sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif;
+  transition: border-color var(--transition);
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: var(--navy); }
+.form-field.full { grid-column: 1/-1; }
+
+/* ===== ADMIN ===== */
+.admin-layout { display: grid; grid-template-columns: 210px 1fr; min-height: 640px; }
+.admin-nav { background: var(--navy); }
+.admin-nav-logo { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px; }
+.admin-nav-logo span { font-size: 16px; font-weight: 600; color: #fff; }
+.admin-nav-logo sub { display: block; font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.admin-nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; font-size: 13px; color: rgba(255,255,255,0.5); transition: all var(--transition); }
+.admin-nav-item:hover, .admin-nav-item.active { color: #fff; background: rgba(255,255,255,0.06); }
+.admin-nav-item.active { border-left: 3px solid #fff; color: #fff; }
+.admin-nav-item i { font-size: 16px; }
+.admin-body { background: var(--off); padding: 24px; }
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.admin-topbar h2 { font-size: 20px; font-weight: 600; }
+.kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 20px; }
+.kpi { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
+.kpi-val { font-size: 26px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+.kpi-label { font-size: 12px; color: var(--muted); }
+.kpi-change { font-size: 12px; margin-top: 6px; display: flex; align-items: center; gap: 3px; }
+.up { color: var(--green); }
+.down { color: #dc2626; }
+.admin-panels { display: grid; grid-template-columns: 1fr 300px; gap: 14px; }
+.admin-panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
+.admin-panel-hd { font-size: 14px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+.admin-panel-hd i { color: var(--navy); }
+.lead-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--off); font-size: 13px; }
+.lead-item:last-of-type { border-bottom: none; }
+.lav { width: 30px; height: 30px; border-radius: 50%; background: var(--navy-pale); border: 1px solid var(--navy-border); color: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.lav.green { background: rgba(22,163,74,0.1); border-color: rgba(22,163,74,0.25); color: var(--green); }
+.lav.amber { background: rgba(217,119,6,0.1); border-color: rgba(217,119,6,0.25); color: #d97706; }
+.linfo { flex: 1; }
+.lname { font-weight: 500; font-size: 13px; }
+.lprop { font-size: 11px; color: var(--muted); }
+.lstatus { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: 500; }
+.s-new { background: rgba(59,130,246,0.1); color: #1d4ed8; }
+.s-called { background: rgba(22,163,74,0.1); color: var(--green); }
+.s-visit { background: rgba(217,119,6,0.1); color: #d97706; }
+.funnel-block { margin-bottom: 14px; }
+.funnel-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.funnel-lbl { font-size: 12px; color: var(--muted); width: 80px; }
+.funnel-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; }
+.funnel-fill { height: 100%; background: var(--navy); border-radius: 4px; }
+.funnel-num { font-size: 12px; font-weight: 600; width: 24px; text-align: right; }
+.chart-wrap { margin-top: 14px; }
+.bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 80px; }
+.bar { flex: 1; background: var(--navy); border-radius: 4px 4px 0 0; opacity: 0.25; }
+.bar.active { opacity: 1; }
+.bar-labels { display: flex; gap: 4px; margin-top: 4px; }
+.bar-lbl { flex: 1; text-align: center; font-size: 9px; color: var(--muted); }
+
+/* ===== VISIT PAGE ===== */
+.visit-wrap { max-width: 640px; margin: 0 auto; }
+.visit-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; }
+.visit-card h2 { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 6px; }
+.visit-card .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+.time-slots { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.time-slot { padding: 9px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 12px; text-align: center; color: var(--muted); cursor: pointer; transition: all var(--transition); }
+.time-slot:hover, .time-slot.active { border-color: var(--navy); color: var(--navy); background: var(--navy-pale); }
+
+/* ===== PAGE HEADER ===== */
+.page-hd { background: linear-gradient(135deg, var(--navy) 0%, #0f2347 100%); padding: 52px 24px 52px; }
+.page-hd-inner { max-width: 1180px; margin: 0 auto; }
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+.breadcrumb a { color: rgba(255,255,255,0.65); }
+.breadcrumb a:hover { color: #fff; }
+.breadcrumb i { font-size: 10px; }
+.page-hd h1 { font-family: 'DM Serif Display', serif; font-size: 38px; color: #fff; font-weight: 400; margin-bottom: 8px; }
+.page-hd p { font-size: 15px; color: rgba(255,255,255,0.5); }
+
+/* ===== POPUP ===== */
+.popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity var(--transition); backdrop-filter: blur(6px); }
+.popup-overlay.active { opacity: 1; pointer-events: all; }
+.enquiry-popup {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  z-index: 2001; width: 90%; max-width: 480px;
+  background: #fff; border-radius: var(--radius-xl);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  opacity: 0; pointer-events: none;
+  transition: all 0.28s ease;
+}
+.enquiry-popup.active { opacity: 1; pointer-events: all; transform: translate(-50%, -50%) scale(1); }
+.popup-hd { background: var(--navy); padding: 20px 24px; border-radius: var(--radius-xl) var(--radius-xl) 0 0; display: flex; align-items: center; justify-content: space-between; }
+.popup-hd h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: #fff; font-weight: 400; }
+.popup-close { background: none; border: none; color: rgba(255,255,255,0.5); font-size: 20px; cursor: pointer; }
+.popup-close:hover { color: #fff; }
+.popup-body { padding: 24px; }
+.popup-tabs { display: flex; gap: 2px; background: var(--off); border-radius: 10px; padding: 3px; margin-bottom: 20px; }
+.ptab { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-size: 12px; color: var(--muted); cursor: pointer; transition: all var(--transition); }
+.ptab.active { background: #fff; color: var(--navy); font-weight: 500; box-shadow: var(--shadow-sm); }
+.popup-respond { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+.popup-respond a { color: var(--green); }
+
+/* ===== FOOTER ===== */
+.site-footer { background: var(--navy); padding: 56px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.footer-logo .logo-dots .logo-dot { background: #fff; }
+.footer-logo .logo-name { color: #fff; }
+.footer-about { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 16px; }
+.rera-tag { font-size: 11px; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 5px; display: inline-block; }
+.footer-hd { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 14px; font-weight: 600; }
+.footer-links { display: flex; flex-direction: column; gap: 9px; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color var(--transition); }
+.footer-links a:hover { color: #fff; }
+.newsletter-inp { display: flex; gap: 6px; margin-top: 10px; }
+.newsletter-inp input { flex: 1; padding: 9px 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius); color: #fff; font-size: 13px; font-family: 'DM Sans', sans-serif; }
+.newsletter-inp input::placeholder { color: rgba(255,255,255,0.3); }
+.newsletter-inp input:focus { outline: none; border-color: rgba(255,255,255,0.3); }
+.social-row { display: flex; gap: 8px; margin-top: 14px; }
+.soc { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.4); font-size: 15px; transition: all var(--transition); }
+.soc:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+.footer-wa { display: flex; align-items: center; gap: 7px; background: var(--green-pale); border: 1px solid var(--green-border); color: var(--green); padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 500; transition: background var(--transition); }
+.footer-wa:hover { background: rgba(22,163,74,0.14); }
+
+/* Floating WA */
+.wa-float { position: fixed; bottom: 28px; right: 28px; width: 54px; height: 54px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 20px rgba(37,211,102,0.35); z-index: 999; cursor: pointer; border: none; transition: transform var(--transition); }
+.wa-float:hover { transform: scale(1.1); }
+
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .detail-wrap { grid-template-columns: 1fr; }
+  .listing-wrap { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-nav { display: none; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4, .why-grid, .invest-cards, .testimonials-row, .blog-grid, .kpi-row, .admin-panels { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .stats-inner .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 16px 0; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .nav-toggle { display: block; }
+  .form-grid { grid-template-columns: 1fr; }
+  .invest-strip { grid-template-columns: 1fr; }
+  .search-filters { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating WhatsApp -->
+<button class="wa-float" aria-label="Chat on WhatsApp"><i class="ti ti-brand-whatsapp"></i></button>
+
+<!-- Popup overlay -->
+<div class="popup-overlay" id="popup-overlay"></div>
+<div class="enquiry-popup" id="enquiry-popup" role="dialog" aria-modal="true" aria-labelledby="popup-hd-title">
+  <div class="popup-hd">
+    <h3 id="popup-hd-title">Quick Enquiry</h3>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:11px;color:rgba(255,255,255,0.55);">Responds in &lt; 30 min</span>
+      <button class="popup-close" data-close-popup aria-label="Close enquiry"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+  <div class="popup-body">
+    <div class="popup-tabs">
+      <div class="ptab active">General</div>
+      <div class="ptab">Property</div>
+      <div class="ptab">Callback</div>
+    </div>
+    <form data-validate>
+      <div class="enquiry-field"><label>Full Name</label><input type="text" placeholder="Your name" required></div>
+      <div class="enquiry-field"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+      <div class="enquiry-field"><label>Interested In</label>
+        <select><option>Select property type</option><option>Flat / Apartment</option><option>Villa</option><option>Plot</option><option>Commercial</option></select></div>
+      <div class="enquiry-field" style="margin-bottom:16px;"><label>Email (optional)</label><input type="email" placeholder="your@email.com"></div>
+      <button type="submit" class="btn btn-navy btn-full btn-lg">Send Enquiry <i class="ti ti-arrow-right"></i></button>
+    </form>
+    <div class="popup-respond">Or <a href="#">WhatsApp us</a> for an instant response</div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <div class="logo" aria-label="Estate home">
+      <div class="logo-dots">
+        <div class="logo-dot"></div>
+        <div class="logo-dot faded"></div>
+      </div>
+      <span class="logo-name">Estate</span>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <a class="nav-link" href="#" data-page="home">Home</a>
+      <a class="nav-link" href="#" data-page="listings">Buy</a>
+      <a class="nav-link" href="#" data-page="listings">Projects</a>
+      <a class="nav-link" href="#" data-page="about">NRI</a>
+      <a class="nav-link" href="#" data-page="blog">Blog</a>
+      <a class="nav-link" href="#" data-page="contact">Contact</a>
+      <a class="nav-link" href="#" data-page="admin" style="color:var(--navy);font-weight:500;">Admin</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm"><i class="ti ti-phone"></i> Call Us</button>
+      <button class="btn btn-navy btn-sm" data-enquiry>Get Started</button>
+    </div>
+    <button class="nav-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="ti ti-menu-2"></i></button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" style="display:none;background:#fff;border-bottom:1px solid var(--border);padding:12px 20px;">
+  <nav style="display:flex;flex-direction:column;gap:2px;">
+    <a class="nav-link" href="#" data-page="home" style="padding:10px 12px;">Home</a>
+    <a class="nav-link" href="#" data-page="listings" style="padding:10px 12px;">Properties</a>
+    <a class="nav-link" href="#" data-page="about" style="padding:10px 12px;">About</a>
+    <a class="nav-link" href="#" data-page="blog" style="padding:10px 12px;">Blog</a>
+    <a class="nav-link" href="#" data-page="contact" style="padding:10px 12px;">Contact</a>
+  </nav>
+</div>
+
+<!-- ============================= PAGE: HOME ============================= -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Hero section">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-pill">Premium Developer</span>
+            <span class="rera-dot">UP RERA Approved</span>
+          </div>
+          <h1 class="display">Discover Your<br><em>Perfect Property</em></h1>
+          <p>Premium plots, flats, villas and investment opportunities in India's fastest-growing corridors.</p>
+
+          <!-- Inline search -->
+          <div class="inline-search" role="search" aria-label="Property search">
+            <div class="search-input-row">
+              <i class="ti ti-search"></i>
+              <input type="text" placeholder="Search by location, project or property type...">
+              <button class="btn btn-navy btn-sm" onclick="showPage('listings')">Search</button>
+            </div>
+            <div class="search-filters">
+              <div class="search-filter-item">
+                <div class="search-filter-label">Type</div>
+                <div class="search-filter-val">Flat</div>
+              </div>
+              <div class="search-filter-item">
+                <div class="search-filter-label">Budget</div>
+                <div class="search-filter-val">₹50L – 1Cr</div>
+              </div>
+              <div class="search-filter-item">
+                <div class="search-filter-label">BHK</div>
+                <div class="search-filter-val">2 BHK</div>
+              </div>
+              <div class="search-filter-item">
+                <div class="search-filter-label">Location</div>
+                <div class="search-filter-val">Agra</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-btns">
+            <a href="#" class="btn btn-navy" data-page="listings"><i class="ti ti-building"></i> View Properties</a>
+            <a href="#" class="btn btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+            <a href="#" class="btn btn-outline" data-page="visit"><i class="ti ti-calendar"></i> Schedule Visit</a>
+            <button class="btn btn-ghost" data-enquiry><i class="ti ti-mail"></i> Enquire</button>
+          </div>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-main">
+            <i class="ti ti-building-skyscraper"></i>
+            <span class="hero-visual-tag">Featured Property</span>
+            <div class="hero-visual-badge">
+              <div class="hvb-val">₹85L</div>
+              <div class="hvb-label">Prestige Heights · 2 BHK</div>
+            </div>
+          </div>
+          <div class="hero-stat-float">
+            <span class="hsf-dot"></span>
+            <span style="font-size:12px;color:var(--secondary);">RERA Approved Project</span>
+          </div>
+          <!-- Mini cards below visual -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+            <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;">
+              <div style="font-size:20px;font-weight:700;color:var(--navy);">2,400+</div>
+              <div style="font-size:12px;color:var(--muted);">Happy Families</div>
+            </div>
+            <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;">
+              <div style="font-size:20px;font-weight:700;color:var(--navy);">22+</div>
+              <div style="font-size:12px;color:var(--muted);">Years Experience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <div class="stats-bar" aria-label="Company statistics">
+    <div class="container">
+      <div class="stats-inner">
+        <div class="stat-item"><div class="stat-num" data-count="22" data-suffix="+">22+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="850" data-suffix="+">850+</div><div class="stat-label">Properties Sold</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="48">48</div><div class="stat-label">Projects Delivered</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="2400" data-suffix="+">2,400+</div><div class="stat-label">Happy Families</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Properties -->
+  <section class="section" aria-label="Featured properties">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="label-text" style="margin-bottom:8px;display:block;">Our Portfolio</span>
+          <h2 class="title">Featured Properties</h2>
+        </div>
+        <div class="cat-pills">
+          <button class="cat-pill active">All</button>
+          <button class="cat-pill">Flats</button>
+          <button class="cat-pill">Villas</button>
+          <button class="cat-pill">Plots</button>
+          <button class="cat-pill">Commercial</button>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="prop-card">
+          <div class="prop-img">
+            <i class="ti ti-building"></i>
+            <span class="prop-tag tag-navy">New Launch</span>
+            <span class="rera-badge"><i class="ti ti-check"></i> RERA</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-row"><h3 class="prop-name">Prestige Heights</h3><span class="prop-price">₹85L</span></div>
+            <p class="prop-loc"><i class="ti ti-map-pin"></i> Fatehabad Road, Agra</p>
+            <div class="prop-specs">
+              <span class="prop-spec"><i class="ti ti-maximize"></i> 1,250 sqft</span>
+              <span class="prop-spec"><i class="ti ti-bed"></i> 2 BHK</span>
+              <span class="prop-spec"><i class="ti ti-building"></i> Floor 8</span>
+            </div>
+            <div class="prop-actions">
+              <a href="#" class="btn btn-navy btn-sm" data-page="detail">View Details</a>
+              <button class="btn-wa-icon" aria-label="WhatsApp enquiry"><i class="ti ti-brand-whatsapp"></i></button>
+              <button class="btn btn-outline btn-sm" data-enquiry>Enquire</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card">
+          <div class="prop-img" style="background:linear-gradient(135deg,#e8f0e8,#d4e8d4);">
+            <i class="ti ti-home-2" style="color:#16a34a;"></i>
+            <span class="prop-tag tag-green">Luxury Villa</span>
+            <span class="rera-badge"><i class="ti ti-check"></i> RERA</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-row"><h3 class="prop-name">Heritage Villas</h3><span class="prop-price">₹1.8Cr</span></div>
+            <p class="prop-loc"><i class="ti ti-map-pin"></i> Mathura Road, Agra</p>
+            <div class="prop-specs">
+              <span class="prop-spec"><i class="ti ti-maximize"></i> 2,800 sqft</span>
+              <span class="prop-spec"><i class="ti ti-bed"></i> 3 BHK</span>
+              <span class="prop-spec"><i class="ti ti-trees"></i> Garden</span>
+            </div>
+            <div class="prop-actions">
+              <a href="#" class="btn btn-navy btn-sm" data-page="detail">View Details</a>
+              <button class="btn-wa-icon" aria-label="WhatsApp enquiry"><i class="ti ti-brand-whatsapp"></i></button>
+              <button class="btn btn-outline btn-sm" data-enquiry>Enquire</button>
+            </div>
+          </div>
+        </article>
+        <article class="prop-card">
+          <div class="prop-img" style="background:linear-gradient(135deg,#eef2f8,#dbe5f5);">
+            <i class="ti ti-building-store" style="color:var(--navy);"></i>
+            <span class="prop-tag tag-outline">Commercial</span>
+            <span class="rera-badge"><i class="ti ti-check"></i> RERA</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-row"><h3 class="prop-name">Business Hub Sec 9</h3><span class="prop-price">₹1.1Cr</span></div>
+            <p class="prop-loc"><i class="ti ti-map-pin"></i> MG Road, Agra</p>
+            <div class="prop-specs">
+              <span class="prop-spec"><i class="ti ti-maximize"></i> 800 sqft</span>
+              <span class="prop-spec"><i class="ti ti-chart-bar"></i> 8% ROI</span>
+            </div>
+            <div class="prop-actions">
+              <a href="#" class="btn btn-navy btn-sm" data-page="detail">View Details</a>
+              <button class="btn-wa-icon" aria-label="WhatsApp enquiry"><i class="ti ti-brand-whatsapp"></i></button>
+              <button class="btn btn-outline btn-sm" data-enquiry>Enquire</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a href="#" class="btn btn-outline" data-page="listings">View All Properties <i class="ti ti-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose -->
+  <section class="section-sm" style="background:var(--off);" aria-label="Why choose us">
+    <div class="container">
+      <div class="section-header center">
+        <span class="label-text">Why Estate</span>
+        <h2 class="title">Built on Trust. Delivered with Precision.</h2>
+        <p>Every property we sell comes with our promise of quality, transparency, and long-term value.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon-wrap"><i class="ti ti-certificate"></i></div><h4>RERA Approved</h4><p>All projects registered under UP-RERA. Full legal protection and complete documentation support.</p></div>
+        <div class="why-card"><div class="why-icon-wrap"><i class="ti ti-shield-check"></i></div><h4>Trusted Developer</h4><p>22+ years and 850+ properties sold. A track record you can rely on.</p></div>
+        <div class="why-card"><div class="why-icon-wrap"><i class="ti ti-map-pin"></i></div><h4>Prime Locations</h4><p>Properties in Agra's most sought-after and fastest appreciating corridors.</p></div>
+        <div class="why-card"><div class="why-icon-wrap"><i class="ti ti-credit-card"></i></div><h4>Easy Financing</h4><p>Home loan tie-ups with 12+ banks at competitive rates. Assisted processing included.</p></div>
+        <div class="why-card"><div class="why-icon-wrap"><i class="ti ti-eye"></i></div><h4>Transparent Process</h4><p>No hidden charges. You'll know every rupee and every step before you commit.</p></div>
+        <div class="why-card"><div class="why-icon-wrap"><i class="ti ti-headset"></i></div><h4>Post-Sale Support</h4><p>Dedicated relationship managers who stay with you from booking to handover and beyond.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment -->
+  <section class="section" aria-label="Investment benefits">
+    <div class="container">
+      <div class="invest-strip">
+        <div>
+          <span class="label-text" style="display:block;margin-bottom:10px;">Why Invest</span>
+          <h2 class="title" style="margin-bottom:14px;">Agra's Real Estate<br>is <em style="font-style:italic;color:var(--navy);">Growing Fast</em></h2>
+          <p style="font-size:15px;color:var(--secondary);line-height:1.75;margin-bottom:24px;">Infrastructure expansion, tourist demand, and urban growth make Agra one of UP's hottest real estate markets in 2026.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;align-items:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--navy-pale);border:1px solid var(--navy-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-check" style="color:var(--navy);font-size:13px;"></i></div><span style="font-size:14px;color:var(--secondary);">Yamuna Expressway corridor driving 14.8% annual appreciation</span></div>
+            <div style="display:flex;gap:10px;align-items:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--navy-pale);border:1px solid var(--navy-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-check" style="color:var(--navy);font-size:13px;"></i></div><span style="font-size:14px;color:var(--secondary);">6.2% average rental yield on residential properties</span></div>
+            <div style="display:flex;gap:10px;align-items:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--navy-pale);border:1px solid var(--navy-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-check" style="color:var(--navy);font-size:13px;"></i></div><span style="font-size:14px;color:var(--secondary);">Commercial properties delivering 8–12% ROI annually</span></div>
+          </div>
+          <div style="margin-top:24px;">
+            <a href="#" class="btn btn-navy" data-page="contact">Talk to an Advisor <i class="ti ti-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="invest-cards">
+          <div class="invest-card"><div class="invest-stat">8.5%</div><div class="invest-label">Avg ROI</div><div class="invest-delta"><i class="ti ti-trending-up"></i> +0.8% YoY</div></div>
+          <div class="invest-card"><div class="invest-stat">6.2%</div><div class="invest-label">Rental Yield</div><div class="invest-delta"><i class="ti ti-trending-up"></i> Stable</div></div>
+          <div class="invest-card"><div class="invest-stat">14.8%</div><div class="invest-label">Capital Appreciation</div><div class="invest-delta"><i class="ti ti-trending-up"></i> +2.1% YoY</div></div>
+          <div class="invest-card"><div class="invest-stat">2.4x</div><div class="invest-label">5-Year Return</div><div class="invest-delta"><i class="ti ti-trending-up"></i> Historical avg</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section-sm" style="background:var(--off);" aria-label="Testimonials">
+    <div class="container">
+      <div class="section-header center" style="margin-bottom:36px;">
+        <span class="label-text">Client Stories</span>
+        <h2 class="title">Trusted by 2,400+ Families</h2>
+      </div>
+      <div class="testimonials-row">
+        <div class="testimonial">
+          <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+          <p class="quote">"The process was completely transparent from enquiry to registration. Our relationship manager was available at every step and never pushed us to decide before we were ready."</p>
+          <div class="reviewer"><div class="rev-avatar">RS</div><div><div class="rev-name">Rajesh Sharma</div><div class="rev-meta">Villa Buyer · Dubai</div></div><span class="rev-badge">NRI</span></div>
+        </div>
+        <div class="testimonial">
+          <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+          <p class="quote">"Invested in a commercial unit at Business Hub. The rental yield matches exactly what was promised. Great team, zero surprises."</p>
+          <div class="reviewer"><div class="rev-avatar" style="background:rgba(22,163,74,0.12);color:var(--green);">PM</div><div><div class="rev-name">Priya Mehta</div><div class="rev-meta">Investor · Mumbai</div></div><span class="rev-badge">Investor</span></div>
+        </div>
+        <div class="testimonial">
+          <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half"></i></div>
+          <p class="quote">"Moved into Prestige Heights last year. Quality of construction is outstanding and the amenities are exactly as shown. Would recommend without hesitation."</p>
+          <div class="reviewer"><div class="rev-avatar" style="background:rgba(217,119,6,0.1);color:#d97706;">AK</div><div><div class="rev-name">Arjun Kumar</div><div class="rev-meta">Homeowner · Agra</div></div><span class="rev-badge">Homeowner</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="section" aria-label="Blog articles">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;">
+        <div>
+          <span class="label-text" style="display:block;margin-bottom:8px;">Knowledge Centre</span>
+          <h2 class="title">Latest Insights</h2>
+        </div>
+        <a href="#" class="btn btn-ghost btn-sm" data-page="blog">All Articles <i class="ti ti-arrow-right"></i></a>
+      </div>
+      <div class="blog-grid">
+        <a class="blog-card" href="#" data-page="blog"><div class="blog-img" style="background:var(--surface);"><i class="ti ti-chart-line" style="font-size:38px;color:var(--navy);opacity:0.2;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:var(--navy);">Investment Tips</span><h3 class="blog-title">Top 5 Areas for Property Investment in Agra 2026</h3><div class="blog-meta"><span>Jun 24, 2026</span><span>5 min read</span></div></div></a>
+        <a class="blog-card" href="#" data-page="blog"><div class="blog-img" style="background:rgba(22,163,74,0.06);"><i class="ti ti-globe" style="font-size:38px;color:var(--green);opacity:0.4;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:var(--green);">NRI Guide</span><h3 class="blog-title">How to Buy Property Remotely in India: A Complete NRI Guide</h3><div class="blog-meta"><span>Jun 20, 2026</span><span>8 min read</span></div></div></a>
+        <a class="blog-card" href="#" data-page="blog"><div class="blog-img" style="background:rgba(217,119,6,0.06);"><i class="ti ti-scale" style="font-size:38px;color:#d97706;opacity:0.5;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:#d97706;">Legal Advice</span><h3 class="blog-title">RERA 2026 Updates: What Every Property Buyer Needs to Know</h3><div class="blog-meta"><span>Jun 18, 2026</span><span>6 min read</span></div></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit CTA strip -->
+  <section class="section-sm" aria-label="Schedule a visit">
+    <div class="container">
+      <div style="background:var(--navy);border-radius:var(--radius-xl);padding:40px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+        <div>
+          <h2 style="font-family:'DM Serif Display',serif;font-size:28px;color:#fff;font-weight:400;margin-bottom:8px;">Ready to See the Property?</h2>
+          <p style="font-size:15px;color:rgba(255,255,255,0.55);">Book a free site visit. Our advisors will walk you through every detail.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#" class="btn btn-wa" data-page="visit"><i class="ti ti-calendar"></i> Schedule Visit</a>
+          <a href="#" class="btn btn-ghost-white" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" data-enquiry><i class="ti ti-phone"></i> Request Callback</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-home -->
+
+
+<!-- ============================= PAGE: LISTINGS ============================= -->
+<div class="page" id="page-listings">
+  <div class="page-hd">
+    <div class="page-hd-inner">
+      <div class="breadcrumb"><a href="#" data-page="home">Home</a><i class="ti ti-chevron-right"></i><span>Properties</span></div>
+      <h1>Property Listings</h1>
+      <p>Browse our complete portfolio — plots, flats, villas and commercial.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="listing-wrap">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Property filters">
+          <div class="sidebar-hd">Filter Properties</div>
+          <div class="filter-group">
+            <div class="filter-group-label">Property Type</div>
+            <div class="filter-chips">
+              <button class="fchip active">All</button>
+              <button class="fchip">Flat</button>
+              <button class="fchip">Villa</button>
+              <button class="fchip">Plot</button>
+              <button class="fchip">Commercial</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-label">Budget</div>
+            <input type="range" min="0" max="500" value="150" aria-label="Budget range">
+            <div class="range-row"><span>₹20L</span><span>₹5Cr+</span></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-label">BHK</div>
+            <div class="filter-chips">
+              <button class="fchip active">Any</button>
+              <button class="fchip">1</button>
+              <button class="fchip">2</button>
+              <button class="fchip">3</button>
+              <button class="fchip">4+</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-label">Location</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <label style="font-size:13px;color:var(--secondary);display:flex;gap:7px;align-items:center;"><input type="checkbox" checked> Agra Central</label>
+              <label style="font-size:13px;color:var(--secondary);display:flex;gap:7px;align-items:center;"><input type="checkbox"> Fatehabad Road</label>
+              <label style="font-size:13px;color:var(--secondary);display:flex;gap:7px;align-items:center;"><input type="checkbox"> Sikandra</label>
+              <label style="font-size:13px;color:var(--secondary);display:flex;gap:7px;align-items:center;"><input type="checkbox"> Mathura Road</label>
+            </div>
+          </div>
+          <button class="btn btn-navy btn-full">Apply Filters</button>
+          <button class="btn btn-ghost btn-full" style="margin-top:8px;">Clear All</button>
+        </aside>
+        <!-- Main grid -->
+        <div>
+          <div class="listing-header">
+            <p class="listing-count-txt">Showing <strong>24</strong> properties</p>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <select class="sort-sel"><option>Relevance</option><option>Price ↑</option><option>Price ↓</option><option>Newest</option></select>
+              <div class="view-switch" role="group" aria-label="View mode">
+                <button class="vsw active" aria-label="Grid view"><i class="ti ti-layout-grid"></i></button>
+                <button class="vsw" aria-label="List view"><i class="ti ti-list"></i></button>
+                <button class="vsw" aria-label="Map view"><i class="ti ti-map"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <article class="prop-card"><div class="prop-img"><i class="ti ti-building"></i><span class="prop-tag tag-navy">New Launch</span><span class="rera-badge"><i class="ti ti-check"></i> RERA</span></div><div class="prop-body"><div class="prop-row"><h3 class="prop-name">Sky Residences</h3><span class="prop-price">₹72L</span></div><p class="prop-loc"><i class="ti ti-map-pin"></i> Agra Central</p><div class="prop-specs"><span class="prop-spec"><i class="ti ti-maximize"></i> 1,100 sqft</span><span class="prop-spec"><i class="ti ti-bed"></i> 2 BHK</span></div><div class="prop-actions"><a href="#" class="btn btn-navy btn-sm" data-page="detail">View Details</a><button class="btn-wa-icon"><i class="ti ti-brand-whatsapp"></i></button><button class="btn btn-outline btn-sm" data-enquiry>Enquire</button></div></div></article>
+            <article class="prop-card"><div class="prop-img" style="background:rgba(22,163,74,0.06);"><i class="ti ti-home-2" style="color:var(--green);"></i><span class="prop-tag tag-green">3 BHK Villa</span></div><div class="prop-body"><div class="prop-row"><h3 class="prop-name">Heritage Villas</h3><span class="prop-price">₹1.8Cr</span></div><p class="prop-loc"><i class="ti ti-map-pin"></i> Mathura Road</p><div class="prop-specs"><span class="prop-spec"><i class="ti ti-maximize"></i> 2,800 sqft</span><span class="prop-spec"><i class="ti ti-bed"></i> 3 BHK</span></div><div class="prop-actions"><a href="#" class="btn btn-navy btn-sm" data-page="detail">View Details</a><button class="btn-wa-icon"><i class="ti ti-brand-whatsapp"></i></button><button class="btn btn-outline btn-sm" data-enquiry>Enquire</button></div></div></article>
+            <article class="prop-card"><div class="prop-img" style="background:var(--surface);"><i class="ti ti-map-2"></i><span class="prop-tag tag-outline">Residential Plot</span></div><div class="prop-body"><div class="prop-row"><h3 class="prop-name">Greenfield Plots</h3><span class="prop-price">₹28L</span></div><p class="prop-loc"><i class="ti ti-map-pin"></i> Sikandra</p><div class="prop-specs"><span class="prop-spec"><i class="ti ti-maximize"></i> 200 sqyd</span><span class="prop-spec"><i class="ti ti-road"></i> Corner</span></div><div class="prop-actions"><a href="#" class="btn btn-navy btn-sm" data-page="detail">View Details</a><button class="btn-wa-icon"><i class="ti ti-brand-whatsapp"></i></button><button class="btn btn-outline btn-sm" data-enquiry>Enquire</button></div></div></article>
+          </div>
+          <div class="pagination" aria-label="Pagination">
+            <button class="pager"><i class="ti ti-chevron-left"></i></button>
+            <button class="pager active">1</button>
+            <button class="pager">2</button>
+            <button class="pager">3</button>
+            <span style="color:var(--muted);display:flex;align-items:center;padding:0 4px;">…</span>
+            <button class="pager">8</button>
+            <button class="pager"><i class="ti ti-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================= PAGE: DETAIL ============================= -->
+<div class="page" id="page-detail">
+  <div class="page-hd">
+    <div class="page-hd-inner">
+      <div class="breadcrumb"><a href="#" data-page="home">Home</a><i class="ti ti-chevron-right"></i><a href="#" data-page="listings">Properties</a><i class="ti ti-chevron-right"></i><span>Prestige Heights</span></div>
+      <h1>Prestige Heights — 2 BHK</h1>
+      <p>Fatehabad Road, Agra · Floor 8 of 12 · Ready to Move</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="detail-wrap">
+        <div>
+          <!-- Gallery -->
+          <div class="gallery-main">
+            <i class="ti ti-building-skyscraper"></i>
+            <div style="position:absolute;top:14px;left:14px;display:flex;gap:7px;">
+              <span class="prop-tag tag-green" style="position:static;">Ready to Move</span>
+              <span class="rera-badge" style="position:static;display:inline-flex;"><i class="ti ti-check"></i> RERA</span>
+            </div>
+            <div style="position:absolute;bottom:14px;right:14px;background:var(--navy);color:#fff;font-size:12px;padding:6px 12px;border-radius:8px;display:flex;align-items:center;gap:5px;cursor:pointer;"><i class="ti ti-player-play"></i> 3D Virtual Tour</div>
+          </div>
+          <div class="gallery-thumbs">
+            <div class="gallery-thumb active"><i class="ti ti-building"></i></div>
+            <div class="gallery-thumb"><i class="ti ti-home"></i></div>
+            <div class="gallery-thumb"><i class="ti ti-swimming-pool"></i></div>
+            <div class="gallery-thumb"><i class="ti ti-dumbbell"></i></div>
+            <div class="gallery-thumb more"><i class="ti ti-photo"></i></div>
+          </div>
+
+          <div class="detail-section">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <h1 class="detail-title">Prestige Heights</h1>
+                <p class="detail-loc"><i class="ti ti-map-pin"></i> Fatehabad Road, Agra · Near Taj East Gate</p>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:'DM Serif Display',serif;font-size:30px;color:var(--navy);">₹85,00,000</div>
+                <div style="font-size:13px;color:var(--muted);">EMI from ₹58,000/month</div>
+              </div>
+            </div>
+            <div class="detail-tags">
+              <span class="detail-tag"><i class="ti ti-maximize"></i> 1,250 sqft</span>
+              <span class="detail-tag"><i class="ti ti-bed"></i> 2 Bedrooms</span>
+              <span class="detail-tag"><i class="ti ti-bath"></i> 2 Bathrooms</span>
+              <span class="detail-tag"><i class="ti ti-car"></i> 1 Parking</span>
+              <span class="detail-tag"><i class="ti ti-building"></i> Floor 8</span>
+              <span class="detail-tag"><i class="ti ti-certificate"></i> RERA Approved</span>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h2 class="detail-section-hd">Amenities</h2>
+            <div class="amenities-grid">
+              <div class="amenity-item"><i class="ti ti-swimming-pool"></i> Swimming Pool</div>
+              <div class="amenity-item"><i class="ti ti-dumbbell"></i> Gym</div>
+              <div class="amenity-item"><i class="ti ti-car"></i> Covered Parking</div>
+              <div class="amenity-item"><i class="ti ti-shield-check"></i> 24/7 Security</div>
+              <div class="amenity-item"><i class="ti ti-leaf"></i> Landscaped Garden</div>
+              <div class="amenity-item"><i class="ti ti-device-gamepad"></i> Play Area</div>
+              <div class="amenity-item"><i class="ti ti-wifi"></i> High-Speed Internet</div>
+              <div class="amenity-item"><i class="ti ti-building-community"></i> Club House</div>
+              <div class="amenity-item"><i class="ti ti-air-conditioning"></i> Centralised AC</div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h2 class="detail-section-hd">Floor Plan</h2>
+            <div class="floor-plan-box"><i class="ti ti-layout"></i></div>
+            <div class="download-btns" style="margin-top:12px;">
+              <button class="dl-btn"><i class="ti ti-file-download"></i> Download Brochure</button>
+              <button class="dl-btn"><i class="ti ti-file-spreadsheet"></i> Price Sheet</button>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h2 class="detail-section-hd">EMI Calculator</h2>
+            <div class="emi-calc">
+              <div class="emi-range-row"><div class="emi-range-label"><span>Loan Amount</span><span id="emi-loan-display">₹50L</span></div><input type="range" id="emi-loan" min="1000000" max="20000000" value="5000000" step="100000" aria-label="Loan amount"></div>
+              <div class="emi-range-row"><div class="emi-range-label"><span>Interest Rate</span><span id="emi-rate-display">8.5%</span></div><input type="range" id="emi-rate" min="6" max="14" value="8.5" step="0.5" aria-label="Interest rate"></div>
+              <div class="emi-range-row"><div class="emi-range-label"><span>Tenure</span><span id="emi-tenure-display">20 yrs</span></div><input type="range" id="emi-tenure" min="5" max="30" value="20" aria-label="Loan tenure"></div>
+              <div class="emi-result"><div><div class="emi-result-label">Monthly EMI</div><div id="emi-result" class="emi-result-val">₹43,391</div></div><button class="btn btn-ghost" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.15);" onclick="showPage('contact')">Get Home Loan</button></div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h2 class="detail-section-hd">Location</h2>
+            <div style="height:200px;background:var(--surface);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">
+              <div style="text-align:center;"><i class="ti ti-map" style="font-size:36px;color:var(--navy);opacity:0.3;"></i><p style="font-size:13px;color:var(--muted);margin-top:8px;">Interactive map — Fatehabad Road, Agra</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky enquiry -->
+        <aside class="sticky-enquiry" aria-label="Property enquiry">
+          <div class="se-price">₹85,00,000</div>
+          <div class="se-emi">EMI from ₹58,000/month · 8.5% p.a.</div>
+          <div class="se-hd">Enquire About This Property</div>
+          <form data-validate>
+            <div class="enquiry-field"><label>Your Name</label><input type="text" placeholder="Full name" required></div>
+            <div class="enquiry-field"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+            <div class="enquiry-field"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+            <div class="enquiry-field" style="margin-bottom:14px;"><label>Message</label><textarea rows="2" placeholder="Any requirements?"></textarea></div>
+            <button type="submit" class="btn btn-navy btn-full" style="margin-bottom:8px;">Send Enquiry <i class="ti ti-arrow-right"></i></button>
+            <button type="button" class="btn btn-wa btn-full" style="margin-bottom:8px;"><i class="ti ti-brand-whatsapp"></i> WhatsApp Enquiry</button>
+            <button type="button" class="btn btn-outline btn-full" onclick="showPage('visit')"><i class="ti ti-calendar"></i> Schedule Site Visit</button>
+          </form>
+          <div class="se-divider">or</div>
+          <div class="download-btns">
+            <button class="dl-btn"><i class="ti ti-file-download"></i> Brochure</button>
+            <button class="dl-btn"><i class="ti ti-file-spreadsheet"></i> Price Sheet</button>
+          </div>
+          <div style="margin-top:18px;">
+            <div style="font-size:13px;font-weight:600;margin-bottom:12px;">Similar Properties</div>
+            <div class="similar-grid">
+              <div class="sim-card"><div class="sim-img"><i class="ti ti-building"></i></div><div class="sim-body"><div class="sim-name">Sky Residences</div><div class="sim-price">₹72L</div></div></div>
+              <div class="sim-card"><div class="sim-img"><i class="ti ti-home-2"></i></div><div class="sim-body"><div class="sim-name">Heritage Villas</div><div class="sim-price">₹1.8Cr</div></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================= PAGE: ABOUT ============================= -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="label-text" style="color:rgba(255,255,255,0.4);display:block;margin-bottom:12px;">Our Story</span>
+          <h1 class="about-hero h1">Building <em>Dreams</em><br>Since 2001</h1>
+          <p class="about-hero p">Estate was founded with one mission — to make premium real estate transparent, straightforward, and genuinely rewarding for every buyer.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="value-card"><div class="value-num">22+</div><div class="value-label">Years experience</div></div>
+          <div class="value-card"><div class="value-num">850+</div><div class="value-label">Properties sold</div></div>
+          <div class="value-card"><div class="value-num">48</div><div class="value-label">Projects delivered</div></div>
+          <div class="value-card"><div class="value-num">2,400+</div><div class="value-label">Happy families</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="section-header center" style="margin-bottom:40px;">
+        <span class="label-text">Leadership</span>
+        <h2 class="title">Meet the Team</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar">RV</div><div class="team-name">Rakesh Verma</div><div class="team-role">Founder & CEO</div></div>
+        <div class="team-card"><div class="team-avatar">SM</div><div class="team-name">Sunita Mehta</div><div class="team-role">Chief Sales Officer</div></div>
+        <div class="team-card"><div class="team-avatar">AK</div><div class="team-name">Anil Kumar</div><div class="team-role">Head of Projects</div></div>
+        <div class="team-card"><div class="team-avatar">PS</div><div class="team-name">Priya Sharma</div><div class="team-role">NRI Relations Lead</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================= PAGE: CONTACT ============================= -->
+<div class="page" id="page-contact">
+  <div class="page-hd">
+    <div class="page-hd-inner">
+      <h1>Contact Us</h1>
+      <p>Available 7 days a week, 9 AM to 7 PM.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-card">
+          <h3>Get in Touch</h3>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="ti ti-phone"></i></div><div><div class="cinfo-label">Phone</div><div class="cinfo-value">+91 98765 43210</div></div></div>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="ti ti-mail"></i></div><div><div class="cinfo-label">Email</div><div class="cinfo-value">hello@estate.in</div></div></div>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="ti ti-map-pin"></i></div><div><div class="cinfo-label">Office</div><div class="cinfo-value">12 MG Road, Agra — 282001, UP</div></div></div>
+          <div class="cinfo-item"><div class="cinfo-icon"><i class="ti ti-clock"></i></div><div><div class="cinfo-label">Hours</div><div class="cinfo-value">Mon–Sat: 9 AM – 7 PM</div></div></div>
+          <div class="map-box"><i class="ti ti-map"></i></div>
+        </div>
+        <div class="contact-form">
+          <h3>Send a Message</h3>
+          <p class="sub">We'll respond within 24 hours.</p>
+          <form data-validate>
+            <div class="form-grid">
+              <div class="form-field"><label>Full Name</label><input type="text" placeholder="Your name" required></div>
+              <div class="form-field"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+              <div class="form-field full"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+              <div class="form-field full"><label>Subject</label><select><option>General Enquiry</option><option>Property Enquiry</option><option>NRI Services</option><option>Investment Query</option></select></div>
+              <div class="form-field full"><label>Message</label><textarea rows="4" placeholder="How can we help?"></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-navy btn-lg btn-full" style="margin-top:4px;">Send Message <i class="ti ti-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================= PAGE: BLOG ============================= -->
+<div class="page" id="page-blog">
+  <div class="page-hd">
+    <div class="page-hd-inner">
+      <h1>Knowledge Centre</h1>
+      <p>Investment tips, buying guides, legal advice and market insights.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;">
+        <button class="cat-pill active">All</button>
+        <button class="cat-pill">Investment Tips</button>
+        <button class="cat-pill">Buying Guides</button>
+        <button class="cat-pill">Legal Advice</button>
+        <button class="cat-pill">Market Insights</button>
+        <button class="cat-pill">NRI Corner</button>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card"><div class="blog-img" style="background:var(--surface);"><i class="ti ti-chart-line" style="font-size:38px;color:var(--navy);opacity:0.2;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:var(--navy);">Investment Tips</span><h3 class="blog-title">Top 5 Areas for Property Investment in Agra 2026</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 10px;line-height:1.6;">Agra's real estate is transforming. Here are the five areas offering the best returns.</p><div class="blog-meta"><span>Jun 24, 2026</span><span>5 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:rgba(22,163,74,0.06);"><i class="ti ti-globe" style="font-size:38px;color:var(--green);opacity:0.5;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:var(--green);">NRI Guide</span><h3 class="blog-title">How to Buy Property Remotely in India: A Complete NRI Guide</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 10px;line-height:1.6;">FEMA compliance, power of attorney, property management — everything NRIs need to know.</p><div class="blog-meta"><span>Jun 20, 2026</span><span>8 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:rgba(217,119,6,0.06);"><i class="ti ti-scale" style="font-size:38px;color:#d97706;opacity:0.5;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:#d97706;">Legal Advice</span><h3 class="blog-title">RERA 2026 Updates: What Every Property Buyer Needs to Know</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 10px;line-height:1.6;">Recent amendments to RERA significantly strengthen buyer protections.</p><div class="blog-meta"><span>Jun 18, 2026</span><span>6 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:rgba(99,102,241,0.06);"><i class="ti ti-home-dollar" style="font-size:38px;color:#6366f1;opacity:0.5;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:#6366f1;">Market Insights</span><h3 class="blog-title">Agra Real Estate Report Q2 2026: Prices, Trends and Outlook</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 10px;line-height:1.6;">A data-driven view of Agra's property market performance in H1 2026.</p><div class="blog-meta"><span>Jun 10, 2026</span><span>10 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:rgba(14,165,233,0.06);"><i class="ti ti-credit-card" style="font-size:38px;color:#0ea5e9;opacity:0.5;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:#0ea5e9;">Buying Guide</span><h3 class="blog-title">Home Loan Guide 2026: How to Get the Best Rate</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 10px;line-height:1.6;">Comparing home loan rates and eligibility tips across India's top banks.</p><div class="blog-meta"><span>Jun 5, 2026</span><span>7 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:rgba(22,163,74,0.06);"><i class="ti ti-road" style="font-size:38px;color:var(--green);opacity:0.5;"></i></div><div class="blog-body"><span class="blog-cat-label" style="color:var(--green);">Market Insights</span><h3 class="blog-title">How Yamuna Expressway is Reshaping Agra Property Values</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 10px;line-height:1.6;">Infrastructure analysis of how new projects are driving appreciation.</p><div class="blog-meta"><span>Jun 1, 2026</span><span>6 min read</span></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================= PAGE: VISIT ============================= -->
+<div class="page" id="page-visit">
+  <div class="page-hd">
+    <div class="page-hd-inner">
+      <h1>Schedule a Site Visit</h1>
+      <p>Pick a time and we'll take you through your chosen property personally.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="visit-wrap">
+        <div class="visit-card">
+          <h2>Book Your Visit</h2>
+          <p class="sub">Free, no-obligation. Our advisor will meet you at the property.</p>
+          <form data-validate>
+            <div class="form-grid">
+              <div class="form-field"><label>Full Name</label><input type="text" placeholder="Your name" required></div>
+              <div class="form-field"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+              <div class="form-field"><label>Preferred Date</label><input type="date"></div>
+              <div class="form-field full"><label>Preferred Time</label>
+                <div class="time-slots">
+                  <div class="time-slot active">9:00 AM</div>
+                  <div class="time-slot">11:00 AM</div>
+                  <div class="time-slot">2:00 PM</div>
+                  <div class="time-slot">4:00 PM</div>
+                </div>
+              </div>
+              <div class="form-field full"><label>Property of Interest</label>
+                <select><option>Select a property</option><option>Prestige Heights — 2 BHK</option><option>Prestige Heights — 3 BHK</option><option>Heritage Villas</option><option>Business Hub</option></select></div>
+              <div class="form-field full"><label>Notes (optional)</label><textarea rows="3" placeholder="Any specific requirements or questions?"></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-navy btn-full btn-lg" style="margin-top:4px;"><i class="ti ti-calendar-check"></i> Confirm Site Visit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================= PAGE: ADMIN ============================= -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <aside class="admin-nav" aria-label="Admin navigation">
+      <div class="admin-nav-logo">
+        <span>Admin Panel</span>
+        <sub>Estate Real Estate</sub>
+      </div>
+      <nav>
+        <a class="admin-nav-item active" href="#"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+        <a class="admin-nav-item" href="#"><i class="ti ti-users"></i> Leads</a>
+        <a class="admin-nav-item" href="#"><i class="ti ti-calendar"></i> Visits</a>
+        <a class="admin-nav-item" href="#"><i class="ti ti-building"></i> Properties</a>
+        <a class="admin-nav-item" href="#"><i class="ti ti-chart-line"></i> Analytics</a>
+        <a class="admin-nav-item" href="#"><i class="ti ti-settings"></i> Settings</a>
+      </nav>
+    </aside>
+    <main class="admin-body">
+      <div class="admin-topbar">
+        <div>
+          <h2>Dashboard</h2>
+          <p style="font-size:13px;color:var(--muted);">June 27, 2026 — Good morning, Admin</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn btn-ghost btn-sm"><i class="ti ti-download"></i> Export</button>
+          <button class="btn btn-navy btn-sm"><i class="ti ti-plus"></i> Add Property</button>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-val" style="color:var(--navy);">₹4.8Cr</div><div class="kpi-label">Revenue (MTD)</div><div class="kpi-change up"><i class="ti ti-trending-up"></i> +22% vs last month</div></div>
+        <div class="kpi"><div class="kpi-val">142</div><div class="kpi-label">Total Leads</div><div class="kpi-change up"><i class="ti ti-trending-up"></i> +34 this week</div></div>
+        <div class="kpi"><div class="kpi-val">8</div><div class="kpi-label">Visits Today</div><div class="kpi-change" style="color:var(--muted);">3 confirmed · 5 pending</div></div>
+        <div class="kpi"><div class="kpi-val">27</div><div class="kpi-label">Closings (MTD)</div><div class="kpi-change up"><i class="ti ti-trending-up"></i> On track</div></div>
+      </div>
+      <div class="admin-panels">
+        <div class="admin-panel">
+          <div class="admin-panel-hd"><i class="ti ti-users"></i> Recent Enquiries</div>
+          <div class="lead-item"><div class="lav">RV</div><div class="linfo"><div class="lname">Rahul Verma</div><div class="lprop">Sky Residences — 2 BHK</div></div><span class="lstatus s-new">New</span><span style="font-size:11px;color:var(--muted);">2m</span></div>
+          <div class="lead-item"><div class="lav green">PM</div><div class="linfo"><div class="lname">Priya Mehta</div><div class="lprop">Commercial Hub — MG Road</div></div><span class="lstatus s-called">Called</span><span style="font-size:11px;color:var(--muted);">14m</span></div>
+          <div class="lead-item"><div class="lav amber">AK</div><div class="linfo"><div class="lname">Arjun Kapoor</div><div class="lprop">Heritage Villas — 3 BHK</div></div><span class="lstatus s-visit">Visit Set</span><span style="font-size:11px;color:var(--muted);">1h</span></div>
+          <div class="lead-item"><div class="lav">NS</div><div class="linfo"><div class="lname">Nisha Sharma</div><div class="lprop">Prestige Heights — 2 BHK</div></div><span class="lstatus s-new">New</span><span style="font-size:11px;color:var(--muted);">2h</span></div>
+          <div style="text-align:center;margin-top:12px;"><button class="btn btn-outline btn-sm">View All Leads</button></div>
+          <!-- Revenue mini chart -->
+          <div class="chart-wrap">
+            <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Monthly Revenue</div>
+            <div class="bar-chart">
+              <div class="bar" style="height:45%;"></div>
+              <div class="bar" style="height:60%;"></div>
+              <div class="bar" style="height:50%;"></div>
+              <div class="bar" style="height:75%;"></div>
+              <div class="bar" style="height:65%;"></div>
+              <div class="bar active" style="height:100%;"></div>
+            </div>
+            <div class="bar-labels"><div class="bar-lbl">Jan</div><div class="bar-lbl">Feb</div><div class="bar-lbl">Mar</div><div class="bar-lbl">Apr</div><div class="bar-lbl">May</div><div class="bar-lbl" style="color:var(--navy);font-weight:600;">Jun</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="admin-panel" style="margin-bottom:14px;">
+            <div class="admin-panel-hd"><i class="ti ti-filter"></i> Lead Funnel</div>
+            <div class="funnel-block">
+              <div class="funnel-row"><span class="funnel-lbl">Enquiries</span><div class="funnel-bar"><div class="funnel-fill" style="width:100%;"></div></div><span class="funnel-num">142</span></div>
+              <div class="funnel-row"><span class="funnel-lbl">Visits</span><div class="funnel-bar"><div class="funnel-fill" style="width:59%;"></div></div><span class="funnel-num">84</span></div>
+              <div class="funnel-row"><span class="funnel-lbl">Negotiations</span><div class="funnel-bar"><div class="funnel-fill" style="width:29%;"></div></div><span class="funnel-num">41</span></div>
+              <div class="funnel-row"><span class="funnel-lbl">Closings</span><div class="funnel-bar"><div class="funnel-fill" style="width:19%;background:var(--green);"></div></div><span class="funnel-num" style="color:var(--green);">27</span></div>
+            </div>
+            <div style="font-size:12px;color:var(--green);">19% close rate · On track</div>
+          </div>
+          <div class="admin-panel">
+            <div class="admin-panel-hd"><i class="ti ti-calendar"></i> Today's Visits</div>
+            <div class="lead-item"><div class="lav">AK</div><div class="linfo"><div class="lname">Arjun Kapoor</div><div class="lprop">Heritage Villas · 11:00 AM</div></div><span class="lstatus s-called">Confirmed</span></div>
+            <div class="lead-item"><div class="lav">SP</div><div class="linfo"><div class="lname">Sunita Patel</div><div class="lprop">Prestige Heights · 2:00 PM</div></div><span class="lstatus s-new">Pending</span></div>
+            <div class="lead-item"><div class="lav">VK</div><div class="linfo"><div class="lname">Vikram Khan</div><div class="lprop">Business Hub · 4:00 PM</div></div><span class="lstatus s-called">Confirmed</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><div class="logo-dots"><div class="logo-dot"></div><div class="logo-dot faded"></div></div><span class="logo-name">Estate</span></div>
+        <p class="footer-about">Your trusted partner for premium real estate across Uttar Pradesh since 2001.</p>
+        <span class="rera-tag">RERA Reg: UP/RERA/2001/0042</span>
+        <div class="social-row">
+          <a class="soc" href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+          <a class="soc" href="#" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+          <a class="soc" href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+          <a class="soc" href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+        </div>
+      </div>
+      <div><p class="footer-hd">Properties</p><div class="footer-links"><a href="#" data-page="listings">Flats</a><a href="#" data-page="listings">Villas</a><a href="#" data-page="listings">Plots</a><a href="#" data-page="listings">Commercial</a></div></div>
+      <div><p class="footer-hd">Company</p><div class="footer-links"><a href="#" data-page="about">About Us</a><a href="#" data-page="blog">Blog</a><a href="#" data-page="visit">Schedule Visit</a><a href="#" data-page="contact">Contact</a></div></div>
+      <div>
+        <p class="footer-hd">Newsletter</p>
+        <p style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:8px;line-height:1.6;">Get property alerts and market insights.</p>
+        <div class="newsletter-inp"><input type="email" placeholder="Email address"><button class="btn btn-navy btn-sm">Subscribe</button></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Estate Realty Pvt. Ltd. All rights reserved.</p>
+      <a class="footer-wa" href="#"><i class="ti ti-brand-whatsapp"></i> Chat on WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Page navigation
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById('page-' + id);
+  if (t) { t.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.page === id));
+  document.getElementById('mobile-menu').style.display = 'none';
+}
+
+document.addEventListener('click', e => {
+  const link = e.target.closest('[data-page]');
+  if (link) { e.preventDefault(); showPage(link.dataset.page); }
+});
+
+// Mobile menu
+document.getElementById('menu-toggle').addEventListener('click', () => {
+  const m = document.getElementById('mobile-menu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+});
+
+// Pills / chips
+document.querySelectorAll('.cat-pill, .fchip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const g = btn.closest('.cat-pills, .filter-chips');
+    if (g) g.querySelectorAll('.cat-pill, .fchip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// View switch
+document.querySelectorAll('.view-switch .vsw').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.view-switch').querySelectorAll('.vsw').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Time slots
+document.querySelectorAll('.time-slot').forEach(slot => {
+  slot.addEventListener('click', () => {
+    slot.closest('.time-slots').querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+    slot.classList.add('active');
+  });
+});
+
+// Sticky header
+window.addEventListener('scroll', () => document.querySelector('.site-header').classList.toggle('scrolled', window.scrollY > 60));
+
+// Popup
+const popup = document.getElementById('enquiry-popup');
+const overlay = document.getElementById('popup-overlay');
+document.querySelectorAll('[data-enquiry]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); popup.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }));
+document.querySelectorAll('[data-close-popup]').forEach(b => b.addEventListener('click', closeP));
+overlay.addEventListener('click', closeP);
+function closeP() { popup.classList.remove('active'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeP(); });
+
+// Popup tabs
+document.querySelectorAll('.ptab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.ptab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+}));
+
+// EMI
+function updateEMI() {
+  const loan = +document.getElementById('emi-loan').value || 5e6;
+  const rate = +document.getElementById('emi-rate').value || 8.5;
+  const tenure = +document.getElementById('emi-tenure').value || 20;
+  const r = rate / 12 / 100, n = tenure * 12;
+  const emi = Math.round(loan * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1));
+  document.getElementById('emi-result').textContent = '₹' + emi.toLocaleString('en-IN');
+  document.getElementById('emi-loan-display').textContent = '₹' + Math.round(loan/1e5) + 'L';
+  document.getElementById('emi-rate-display').textContent = rate + '%';
+  document.getElementById('emi-tenure-display').textContent = tenure + ' yrs';
+}
+['emi-loan','emi-rate','emi-tenure'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', updateEMI); });
+updateEMI();
+
+// Forms
+document.querySelectorAll('form[data-validate]').forEach(form => {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type=submit]');
+    if (btn) { const o = btn.innerHTML; btn.innerHTML = '<i class="ti ti-check"></i> Submitted! We\'ll be in touch.'; btn.disabled = true; setTimeout(() => { btn.innerHTML = o; btn.disabled = false; }, 4000); }
+  });
+});
+
+// WhatsApp
+document.querySelectorAll('.wa-float, .footer-wa, .btn-wa, .btn-wa-icon').forEach(b => {
+  b.addEventListener('click', e => {
+    if (b.tagName === 'A' && b.href && b.href !== '#' && b.href !== location.href) return;
+    e.preventDefault();
+    window.open('https://wa.me/919999999999?text=' + encodeURIComponent('Hi, I am interested in your properties.'), '_blank');
+  });
+});
+
+// Count-up
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, t = +el.dataset.count, sf = el.dataset.suffix || '';
+    let c = 0; const st = Math.max(1, Math.ceil(t/40));
+    const ti = setInterval(() => { c = Math.min(c+st,t); el.textContent = c.toLocaleString('en-IN')+sf; if (c>=t) clearInterval(ti); }, 30);
+    co.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+</script>
+</body>
+</html>
